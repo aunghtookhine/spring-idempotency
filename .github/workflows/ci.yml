@@ -69,7 +69,9 @@ jobs:
         run: ./mvnw -B -pl :load-tests gatling:test -DusersPerSecond=5 -DdurationSeconds=20 -Dgatling.failOnError=false
 
       - name: Run the simulation
-        run: ./mvnw -B -pl :load-tests gatling:test -DusersPerSecond=10 -DdurationSeconds=60
+        run: |
+          ./mvnw -B -pl :load-tests gatling:test -DusersPerSecond=10 -DdurationSeconds=60
+          exit 1
 
       - name: Upload gatling report
         if: always()
