@@ -39,6 +39,17 @@ Authorization: {{rider}}
   "target": {"lat": 52.3675734, "lon": 4.9041389}
 }
 
+### Malformed Idempotency-Key: refused with 400
+POST {{host}}/api/v1/rides
+Content-Type: application/json
+Authorization: {{rider}}
+Idempotency-Key: not-a-uuid
+
+{
+  "origin": {"lat": 52.5200066, "lon": 13.4049540},
+  "target": {"lat": 52.3675734, "lon": 4.9041389}
+}
+
 ### Unknown user: refused with 401
 POST {{host}}/api/v1/rides
 Content-Type: application/json
@@ -62,3 +73,9 @@ Idempotency-Key: 9d8c7b6a-5f4e-4d3c-8b2a-1f0e9d8c7b6a
 
 ### The API document
 GET {{host}}/v3/api-docs
+
+### Health
+GET {{host}}/actuator/health
+
+### Prometheus scrape
+GET {{host}}/actuator/prometheus
